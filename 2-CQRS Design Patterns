@@ -1,0 +1,67 @@
+CQRS = Command Query Responsibility Segregation
+===============================================
+
+-> It means you don’t use the same data model for reads and writes.
+-> Instead, you split responsibilities:
+
+Commands → change system state (create, update, delete).
+Queries → read system state (fetch, list, search).
+
+=============
+Why Use CQRS?
+=============
+
+-> In traditional CRUD systems, one data model handles both reads and writes. As systems grow, this becomes inefficient.
+
+CQRS solves this by separating concerns, so you can:
+
+Optimize writes for transactional consistency.
+
+Optimize reads for speed and scalability (e.g., denormalized views, caching).
+
+===============
+Key Components
+===============
+*************
+Command Side:
+*************
+
+Handles requests that modify data.
+
+Often uses Domain-Driven Design (DDD) and aggregates.
+
+************
+Query Side:
+************
+
+Handles requests that fetch data.
+
+Can use separate databases or read models optimized for queries.
+
+************
+Event Bus:
+************
+
+Commands produce events that update the query side asynchronously.
+
+Advantages
+
+Performance: Read-heavy systems can scale queries independently.
+
+Flexibility: Different storage technologies for read vs. write (e.g., SQL for writes, NoSQL for reads).
+
+Security: Easier to enforce different permissions for read vs. write.
+
+Maintainability: Clear separation of responsibilities.
+
+***********************
+When to Use CQRS
+***********************
+
+-> Large-scale systems with high read/write loads.
+
+-> Microservices architectures where services have distinct responsibilities.
+
+-> Event-driven systems needing audit logs or replayable events.
+
+-> Complex domains where business logic is heavy and separation helps clarity.

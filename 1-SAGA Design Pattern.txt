@@ -57,3 +57,6 @@ Types of Saga Patterns
 	Calls Order Service, then Payment Service, then Inventory Service.
 
 	If any step fails, the orchestrator triggers rollback actions.
+ 
+ 
+Reading Notes: https://www.baeldung.com/orkes-conductor-saga-pattern-spring-boot?utm_source=copilot.com
