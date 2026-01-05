@@ -1,0 +1,59 @@
+===================
+SAGA Design Pattern
+===================
+
+*) The SAGA Design Pattern is a way to manage distributed transactions
+in a microservices architecture,ensuring data consistency across multiple 
+services without relying on traditional two phase commit mechanism
+
+*) In distributed systems ACID Properties did not work well 
+
+==============Why Use the SAGA Pattern in SB Microservices============
+In Spring Boot microservices environment each services typically has 
+its own database.When a Business process spans multiple services 
+ensuring atomicity (all or nothing execution) becomes chenlleging.
+
+-> The SAGA Pattern Helps by breaking a global transaction into a sequence 
+of local transactions,each handle by different MS.
+
+->If a failure occurs at any step, the Saga pattern ensures 
+compensating transactions are executed to undo previous steps, 
+maintaining eventual consistency.    
+
+====================== 
+Types of Saga Patterns
+======================
+
+=========================
+1-Choreography-Based Saga
+=========================
+
+-> Each microservice listens for events and reacts accordingly.
+
+	No central coordinator; services communicate directly via event-driven messaging (e.g., RabbitMQ, Kafka).
+
+	Example:
+
+	Order Service creates an order and publishes an event.
+
+	Payment Service listens, processes payment, and publishes a success/failure event.
+
+	Inventory Service listens, reserves stock, and publishes an event.
+
+	If payment fails, a compensating transaction is triggered to cancel the order.
+
+==========================
+2.Orchestration-Based Saga
+==========================
+
+	A central orchestrator manages the transaction flow.
+
+	The orchestrator calls each microservice in sequence and handles failures.
+
+	Example:
+
+	Saga Orchestrator starts the transaction.
+
+	Calls Order Service, then Payment Service, then Inventory Service.
+
+	If any step fails, the orchestrator triggers rollback actions.

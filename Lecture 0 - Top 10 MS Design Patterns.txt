@@ -1,0 +1,10 @@
+1) Service Discovery
+2) API Gateway
+3) Circute Breaker
+4) SAGA
+5) CQRS
+6) DB Per Service
+7) Strangler
+8) Bulk Head Design Pattern
+9) Event Sourcing
+10) BFF(Backend for Frontend)
